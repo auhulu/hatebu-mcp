@@ -4,7 +4,6 @@ import { z } from 'zod'
 
 const app = new Hono()
 
-// Create MCP handler
 const handler = createMcpHandler(
   (server) => {
     server.tool(
@@ -82,22 +81,9 @@ const handler = createMcpHandler(
   }
 )
 
-// Mount MCP handler on /mcp route (it handles transport internally)
 app.all('/mcp/*', async (c) => {
   return await handler(c.req.raw)
 })
 
-// Keep the original welcome route
-app.get('/', (c) => {
-  return c.json({
-    message: 'Hono MCP Server - Math Operations',
-    endpoints: {
-      mcp: '/mcp',
-      description:
-        'MCP server with math operation tools (add, subtract, multiply, divide)',
-    },
-    tools: ['add', 'subtract', 'multiply', 'divide'],
-  })
-})
 
 export default app
